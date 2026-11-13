@@ -1,258 +1,252 @@
-# Справочник команд Simple Economy
+# Simple Economy Command Reference
 
-Simple Economy добавляет систему виртуальной валюты, переводы между игроками, рынок предметов и быструю продажу по установленным администрацией ценам.
+Simple Economy adds a virtual currency system, player-to-player transfers, an item marketplace, and a quick-sale feature based on prices set by the administration.
 
-Все команды вводятся в игровой чат или консоль сервера. Команды, требующие указания игрока, используют его игровой ник.
+All commands can be entered via the in-game chat or the server console. Commands that require specifying a player use their in-game username.
 
-## 1. Команды игроков
+## 1. Player Commands
 
-### Просмотр баланса
+### Checking Balance
 
 ```text
 /eco balance
 ```
 
-Показывает текущий баланс игрока.
+Displays the player's current balance.
 
-### Перевод денег другому игроку
+### Transferring Money to Another Player
 
 ```text
-/eco pay <игрок> <сумма>
+/eco pay <player> <amount>
 ```
 
-Переводит указанную сумму с вашего баланса на баланс другого игрока.
+Transfers the specified amount from your balance to another player's balance.
 
-**Пример:**
+**Example:**
 ```text
 /eco pay Steve 250
 ```
 
-Условия:
-- сумма должна быть больше нуля;
-- на балансе отправителя должно быть достаточно средств;
-- нельзя переводить деньги самому себе;
-- команда доступна игрокам.
+Conditions:
+- The amount must be greater than zero.
+- The sender must have sufficient funds.
+- You cannot transfer money to yourself.
+- This command is available to all players.
 
-## 2. Команды рынка
+## 2. Marketplace Commands
 
-### Просмотр объявлений
+### Viewing Listings
 
 ```text
 /market list
 ```
 
-Выводит список активных объявлений на рынке.
+Displays a list of active marketplace listings.
 
-Для каждого объявления отображаются:
-- ID объявления;
-- предмет;
-- количество предметов;
-- цена за весь лот;
-- имя продавца.
+Each listing shows:
+- Listing ID;
+- Item;
+- Quantity;
+- Total price for the entire lot;
+- Seller's name.
 
-За один вызов отображается до 20 объявлений.
+Up to 20 listings are displayed per command execution.
 
-### Выставление предмета на продажу
+### Listing an Item for Sale
 
 ```text
-/market sell <цена>
+/market sell <price>
 ```
 
-Выставляет предметы из основной руки на рынок.
+Lists the item held in your main hand on the marketplace.
 
-Указанная цена устанавливается за весь лот, а не за одну единицу предмета.
+The specified price applies to the entire lot, not to an individual unit.
 
-**Пример:**
+**Example:**
 ```text
 /market sell 500
 ```
 
-Перед выполнением команды возьмите нужный предмет в основную руку.
+Ensure the item you wish to sell is in your main hand before executing the command.
 
-### Покупка объявления
+### Purchasing a Listing
 
 ```text
 /market buy <ID>
 ```
 
-Покупает объявление с указанным идентификатором.
-
-**Пример:**
+Purchases the listing with the specified ID. **Example:**
 ```text
 /market buy 12
 ```
 
-Условия:
-- нельзя покупать собственные объявления;
-- на балансе должно хватать денег;
-- весь лот должен помещаться в инвентарь.
+Conditions:
+- You cannot purchase your own listings;
+- You must have sufficient funds in your balance;
+- The entire lot must fit into your inventory.
 
-Если свободного места недостаточно, покупка отменяется. Деньги не списываются, объявление остаётся на рынке.
+If there is not enough free space, the purchase is canceled. No funds are deducted, and the listing remains on the market.
 
-### Снятие собственного объявления
+### Removing your own listing
 
 ```text
 /market cancel <ID>
 ```
 
-Снимает ваше объявление с рынка и возвращает предметы в инвентарь.
+Removes your listing from the market and returns the items to your inventory.
 
-**Пример:**
+**Example:**
 ```text
 /market cancel 12
 ```
 
-Снять можно только собственное объявление. Для возврата всего лота в инвентаре должно быть достаточно места.
+You can only remove your own listings. There must be sufficient space in your inventory to accommodate the entire lot being returned.
 
-## 3. Административные команды экономики
+## 3. Administrative Economy Commands
 
-Для использования административных команд требуется **уровень прав 2** (Permission Level 2).
+Using administrative commands requires **Permission Level 2**.
 
-### Начисление денег
+### Adding funds
 
 ```text
-/eco add <игрок> <сумма>
+/eco add <player> <amount>
 ```
 
-Начисляет указанную сумму на баланс игрока.
+Adds the specified amount to a player's balance.
 
-**Пример:**
+**Example:**
 ```text
 /eco add Steve 1000
 ```
 
-### Списание денег
+### Removing funds
 
 ```text
-/eco remove <игрок> <сумма>
+/eco remove <player> <amount>
 ```
 
-Списывает указанную сумму с баланса игрока.
+Deducts the specified amount from a player's balance.
 
-**Пример:**
+**Example:**
 ```text
 /eco remove Steve 250
 ```
 
-Нельзя списать больше средств, чем имеется на балансе игрока.
+You cannot deduct more funds than the player currently has in their balance.
 
-### Установка баланса
+### Setting a balance
 
 ```text
-/eco set <игрок> <сумма>
+/eco set <player> <amount>
 ```
 
-Устанавливает игроку точный баланс, заменяя предыдущее значение.
+Sets a player's balance to a specific value, replacing the previous amount.
 
-**Пример:**
+**Example:**
 ```text
 /eco set Steve 5000
 ```
 
-### Просмотр баланса другого игрока
+### Viewing another player's balance
 
 ```text
-/eco balance <игрок>
+/eco balance <player>
 ```
 
-Показывает текущий баланс указанного игрока.
-
-**Пример:**
+Displays the current balance of the specified player. **Example:**
 ```text
 /eco balance Steve
 ```
 
-## 4. Административные команды быстрой продажи
+## 4. Administrative Quick-Sell Commands
 
-Для использования этих команд также требуется **уровень прав 2**.
+Using these commands requires **permission level 2**.
 
-Администратор может устанавливать стандартные цены предметов, по которым игроки смогут продавать их через систему быстрой продажи.
+An administrator can set standard prices for items, allowing players to sell them via the quick-sell system.
 
-Все цены указываются за одну единицу предмета.
+All prices are specified per single unit of an item.
 
-### Установка цены предмета в основной руке
+### Setting the price for an item in the main hand
 
 ```text
-/eco price set <цена>
+/eco price set <price>
 ```
 
-Устанавливает цену предмета, который находится в основной руке администратора.
+Sets the price for the item currently held in the administrator's main hand.
 
-**Пример:**
+**Example:**
 ```text
 /eco price set 10
 ```
 
-В этом случае предмет будет продаваться по цене 10 $ за штуку.
+In this case, the item will be sold at a price of $10 per unit.
 
-### Установка цены по ID предмета
+### Setting the price by item ID
 
 ```text
-/eco price set <ID предмета> <цена>
+/eco price set <item ID> <price>
 ```
 
-Позволяет установить цену без необходимости держать предмет в руке. Команду можно использовать из консоли сервера.
+Allows you to set a price without needing to hold the item in your hand. This command can also be used from the server console.
 
-**Пример:**
+**Example:**
 ```text
 /eco price set minecraft:iron_ingot 10
 ```
 
-### Просмотр цены предмета в руке
+### Viewing the price of an item held in hand
 
 ```text
 /eco price get
 ```
 
-Показывает установленную цену предмета в основной руке.
+Displays the price set for the item currently held in the main hand.
 
-### Просмотр цены по ID предмета
+### Viewing the price by item ID
 
 ```text
-/eco price get <ID предмета>
+/eco price get <item ID>
 ```
 
-**Пример:**
+**Example:**
 ```text
 /eco price get minecraft:iron_ingot
 ```
 
-Если цена не установлена, команда сообщит об этом.
+If no price has been set, the command will notify you.
 
-### Просмотр всех установленных цен
+### Viewing all set prices
 
 ```text
 /eco price list
 ```
 
-Выводит список предметов, для которых установлены стандартные цены быстрой продажи.
+Displays a list of items for which standard quick-sell prices have been established.
 
-### Удаление цены предмета в руке
+### Removing the price for an item held in hand
 
 ```text
 /eco price remove
 ```
 
-Удаляет стандартную цену предмета, находящегося в основной руке.
-
-### Удаление цены по ID предмета
+Removes the standard price for the item currently held in the main hand. ### Removing a price by item ID
 
 ```text
-/eco price remove <ID предмета>
+/eco price remove <item ID>
 ```
 
-**Пример:**
+**Example:**
 ```text
 /eco price remove minecraft:iron_ingot
 ```
 
-После удаления цены предмет больше нельзя будет продать через быструю продажу, пока администратор не установит новую.
+Once a price is removed, the item can no longer be sold via the quick-sell feature until an administrator sets a new price.
 
-## 5. Дополнительная информация
+## 5. Additional Information
 
-- Виртуальная валюта не имеет физического представления в виде предмета.
-- Все денежные операции сохраняются в истории.
-- Для быстрой продажи необходима заранее установленная цена предмета.
-- Рынок предназначен для торговли между игроками.
-- Комиссия рынка составляет 5% от стоимости проданного лота.
-- Объявления не имеют срока действия.
+- Virtual currency has no physical form as an in-game item.
+- All financial transactions are recorded in the history.
+- A price must be set for an item before it can be sold via the quick-sell feature.
+- The marketplace is intended for trading between players.
+- A 5% commission is charged on the value of any item sold on the marketplace.
+- Listings do not have an expiration date.
